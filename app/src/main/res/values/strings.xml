@@ -47,6 +47,7 @@
     <string name="delete_icon">Delete icon</string>
     <string name="logout_icon">Logout icon</string>
     <string name="dark_mode_icon">Dark mode icon</string>
+    <string name="feedback_icon">Feedback icon</string>
 
     <!-- Photo Zoom -->
     <string name="back_button">Back</string>

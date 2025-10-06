@@ -56,6 +56,7 @@ public class SettingsFragment extends Fragment {
         userDatabase = new UserDatabase(requireContext());
 
         switchFlash = view.findViewById(R.id.switch_flash);
+        LinearLayout btnFeedback = view.findViewById(R.id.btnFeedback);
         switchDarkMode = view.findViewById(R.id.switch_dark_mode);
         LinearLayout logoutLayout = view.findViewById(R.id.layout_logout);
 
@@ -83,6 +84,17 @@ public class SettingsFragment extends Fragment {
                 showRestartDialog(isChecked);
             }
         });
+        btnFeedback.setOnClickListener(v -> {
+            try {
+                Intent emailIntent = new Intent(Intent.ACTION_SEND);
+                emailIntent.setType("message/rfc822");
+                emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{"kingnopro0002@gmail.com"});
+                emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Feedback for CamStudy App");
+                emailIntent.putExtra(Intent.EXTRA_TEXT, "Your feedback here...");
+                startActivity(Intent.createChooser(emailIntent, "Send feedback via..."));
+            } catch (Exception e) {
+                Toast.makeText(getContext(), "No email app found!", Toast.LENGTH_SHORT).show();
+            }});
 
         logoutLayout.setOnClickListener(v -> showLogoutDialog());
 
